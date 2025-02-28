@@ -6,9 +6,9 @@ import {
   TextInput,
   StyleSheet,
   I18nManager,
-  ViewPropTypes,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
+import { TextPropTypes, ViewPropTypes } from 'deprecated-react-native-prop-types';
 
 const styles = StyleSheet.create({
   containerDefault: {},
@@ -129,7 +129,6 @@ class SmoothPinCodeInput extends Component {
       cellStyleFilled,
       textStyle,
       textStyleFocused,
-      keyboardType,
       animationFocused,
       animated,
       testID,
@@ -220,7 +219,6 @@ class SmoothPinCodeInput extends Component {
           onBlur={() => this._onBlurred()}
           spellCheck={false}
           autoFocus={autoFocus}
-          keyboardType={keyboardType}
           numberOfLines={1}
           caretHidden
           maxLength={codeLength}
@@ -249,7 +247,6 @@ class SmoothPinCodeInput extends Component {
     password: false,
     mask: '*',
     maskDelay: 200,
-    keyboardType: 'numeric',
     autoFocus: false,
     restrictToNumbers: false,
     containerStyle: styles.containerDefault,
@@ -292,8 +289,8 @@ SmoothPinCodeInput.propTypes = {
   cellStyleFocused: ViewPropTypes.style,
   cellStyleFilled: ViewPropTypes.style,
 
-  textStyle: Text.propTypes.style,
-  textStyleFocused: Text.propTypes.style,
+  textStyle: TextPropTypes.style,
+  textStyleFocused: TextPropTypes.style,
 
   animated: PropTypes.bool,
   animationFocused: PropTypes.oneOfType([
@@ -308,7 +305,6 @@ SmoothPinCodeInput.propTypes = {
   testID: PropTypes.any,
   onFocus: PropTypes.func,
   onBlur: PropTypes.func,
-  keyboardType: PropTypes.string,
   editable: PropTypes.bool,
   inputProps: PropTypes.exact(TextInput.propTypes),
 };
