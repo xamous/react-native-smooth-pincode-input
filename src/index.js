@@ -1,12 +1,12 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import {ViewPropTypes, TextPropTypes} from 'deprecated-react-native-prop-types';
 import {
   View,
   Text,
   TextInput,
   StyleSheet,
   I18nManager,
-  ViewPropTypes,
 } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 
@@ -224,10 +224,10 @@ class SmoothPinCodeInput extends Component {
           numberOfLines={1}
           caretHidden
           maxLength={codeLength}
-          selection={{
-            start: value.length,
-            end: value.length,
-          }}
+          // selection={{
+          //   start: value.length,
+          //   end: value.length,
+          // }}
           style={{
             flex: 1,
             opacity: 0,
@@ -292,8 +292,8 @@ SmoothPinCodeInput.propTypes = {
   cellStyleFocused: ViewPropTypes.style,
   cellStyleFilled: ViewPropTypes.style,
 
-  textStyle: Text.propTypes.style,
-  textStyleFocused: Text.propTypes.style,
+  textStyle: TextPropTypes.style,
+  textStyleFocused: TextPropTypes.style,
 
   animated: PropTypes.bool,
   animationFocused: PropTypes.oneOfType([
